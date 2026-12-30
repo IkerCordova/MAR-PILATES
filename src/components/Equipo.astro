@@ -1,0 +1,21 @@
+---
+/* Se muestra solo cuando hay instructoras confirmadas en src/data/estudio.ts */
+import { Picture } from 'astro:assets';
+import { instructoras } from '../data/estudio';
+---
+{instructoras.length > 0 && (
+  <section class="diapo equipo" id="equipo" aria-labelledby="t-equipo">
+    <div class="lamina">
+    <h2 id="t-equipo">quién te acompaña.</h2>
+    <ul>
+      {instructoras.map((i) => (
+        <li>
+          <div class="equipo-foto"><Picture src={i.foto} formats={['avif', 'webp']} widths={[360, 640]} sizes="(max-width: 899px) 60vw, 24vw" alt={i.alt} /></div>
+          <h3>{i.nombre}</h3>
+          <p>{i.especialidad}</p>
+        </li>
+      ))}
+    </ul>
+    </div>
+  </section>
+)}

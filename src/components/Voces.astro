@@ -1,0 +1,39 @@
+---
+/* La gente de mar. Con testimonios reales en src/data/estudio.ts, van primero y con su nombre;
+   mientras no haya, hablan las frases que el propio estudio ha publicado. */
+import { getImage, Picture } from 'astro:assets';
+import foto from '../assets/fotos/microfono.jpg';
+import prof from '../assets/profundidad/microfono.png';
+import { estudio, frases, testimonios, wa } from '../data/estudio';
+const mapa = await getImage({ src: prof, width: 588, format: 'webp', quality: 90 });
+const voces = [
+  ...testimonios.map((t) => ({ texto: t.texto, quien: `${t.nombre}, ${t.fuente}`, enlace: t.enlace })),
+  ...frases.map((texto) => ({ texto, quien: 'mar., en Instagram', enlace: estudio.instagram })),
+];
+---
+<section class="diapo voces" id="voces" aria-labelledby="t-voces">
+  <div class="lamina">
+    <div class="voces-foto" data-relieve={mapa.src} data-foco="0.74">
+      <Picture src={foto} formats={['avif', 'webp']} widths={[480, 816]} sizes="(max-width: 899px) 100vw, 44vw" alt="Mujer con conjunto azul sonríe y habla al micrófono frente a los reformers de mar." />
+    </div>
+    <div class="voces-texto">
+      <h2 id="t-voces">{testimonios.length ? 'lo que cuentan.' : 'en voz de mar.'}</h2>
+      <div class="voces-lista" aria-live="polite">
+        {voces.map((v, i) => (
+          <blockquote data-voz class:list={{ activa: i === 0 }}>
+            <p>{v.texto}</p>
+            <footer>{v.enlace ? <a href={v.enlace} target="_blank" rel="noopener">{v.quien}</a> : v.quien}</footer>
+          </blockquote>
+        ))}
+      </div>
+      <div class="voces-botones">
+        <button type="button" data-voz-ir="-1" aria-label="Frase anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" data-voz-ir="1" aria-label="Frase siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      <p class="voces-mas">
+        <a href={estudio.maps} target="_blank" rel="noopener">Leer reseñas en Google</a>
+        <a href={wa('Hola, mar. Ya tomé clase con ustedes y les quiero contar cómo me fue: ')} target="_blank" rel="noopener">Contar tu experiencia</a>
+      </p>
+    </div>
+  </div>
+</section>

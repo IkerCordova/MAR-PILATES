@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import { wa } from '../data/estudio';
+---
+<section class="diapo regalo" id="regalo" aria-labelledby="t-regalo">
+  <div class="lamina">
+  <div class="regalo-texto">
+    <h2 id="t-regalo">regala mar.</h2>
+    <p class="grande">Tarjetas de regalo que sirven para clases o para los productos que vendemos en el estudio.</p>
+    <form id="form-regalo" novalidate>
+      <div class="campo">
+        <label for="para">¿Para quién es?</label>
+        <input id="para" name="para" type="text" maxlength="24" autocomplete="off" placeholder="Su nombre" />
+      </div>
+      <fieldset class="opciones">
+        <legend>¿Cómo la quieres?</legend>
+        <label><input type="radio" name="formato" value="digital" checked /><span>Digital</span></label>
+        <label><input type="radio" name="formato" value="física" /><span>Física</span></label>
+      </fieldset>
+      <button class="boton boton-claro" type="submit">Pedir por WhatsApp</button>
+      <noscript><a class="boton boton-claro" href={wa('Hola, mar. Quiero una tarjeta de regalo.')}>Pedir por WhatsApp</a></noscript>
+    </form>
+  </div>
+  <div class="tarjeta-escena" aria-hidden="true"><div class="tarjeta">
+    <Logo class="tarjeta-logo" />
+    <p class="tarjeta-para">para <span data-para>ti</span></p>
+    <p class="tarjeta-formato" data-formato>tarjeta digital</p>
+  </div></div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+/* La pared del estudio: dos espejos de arco encendidos. Al bajar, uno se abre y entras. */
+import { getImage, Picture } from 'astro:assets';
+import sala from '../assets/fotos/sala-panoramica.jpg';
+import clase from '../assets/fotos/clase-cajon.jpg';
+import profSala from '../assets/profundidad/sala-panoramica.png';
+import profClase from '../assets/profundidad/clase-cajon.png';
+
+const conjunto = async (src: ImageMetadata, anchos: number[], format: 'avif' | 'webp') =>
+  (await Promise.all(anchos.map(async (width) => `${(await getImage({ src, width, format, quality: format === 'avif' ? 58 : 76 })).src} ${width}w`))).join(', ');
+const mA = await conjunto(clase, [480, 720, 1080], 'avif');
+const mW = await conjunto(clase, [480, 720, 1080], 'webp');
+const dA = await conjunto(sala, [1280, 1920, 2560, 3024], 'avif');
+const dW = await conjunto(sala, [1280, 1920, 2560, 3024], 'webp');
+const [pA, pM] = await Promise.all([[profSala, 1036], [profClase, 588]].map(([src, width]) => getImage({ src: src as ImageMetadata, width: width as number, format: 'webp', quality: 90 })));
+const respaldo = await getImage({ src: sala, width: 1600, format: 'jpg' });
+---
+<section class="diapo portada" id="inicio" aria-label="Inicio">
+  <div class="lamina escena">
+    <div class="muro" aria-hidden="true"></div>
+    <div class="arco-lado" data-relieve={pM.src} data-foco="0.62">
+      <Picture src={clase} formats={['avif', 'webp']} widths={[360, 540, 760]} sizes="19vw" loading="lazy" alt="Clase de reformer en mar.: una alumna sentada sobre el cajón estira la pierna, bajo un techo de telas claras" />
+    </div>
+    <div class="portal" data-prof={pA.src} data-prof-movil={pM.src}>
+      <picture>
+        <source media="(max-width: 899px)" type="image/avif" srcset={mA} sizes="100vw" />
+        <source media="(max-width: 899px)" type="image/webp" srcset={mW} sizes="100vw" />
+        <source type="image/avif" srcset={dA} sizes="110vw" />
+        <source type="image/webp" srcset={dW} sizes="110vw" />
+        <img src={respaldo.src} width="3024" height="1640" fetchpriority="high" decoding="async" alt="Sala de mar. con reformers de madera y tapicería crema frente a los espejos" />
+      </picture>
+      <div class="portal-sombra" aria-hidden="true"></div>
+    </div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="portada-texto">
+      <h1>muévete con propósito.</h1>
+      <p>Pilates reformer en Tepic. Aparta tu lugar por WhatsApp y nos vemos en&nbsp;mar.</p>
+      <div class="acciones">
+        <a class="boton boton-hondo" href="#reservar">Reservar clase</a>
+        <a class="boton boton-linea" href="#estudio">Ver el estudio</a>
+      </div>
+    </div>
+    <p class="dentro">aprende con intención.</p>
+  </div>
+</section>

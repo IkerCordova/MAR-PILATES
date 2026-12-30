@@ -1,0 +1,38 @@
+---
+/* Cómo es una clase, en cuatro momentos. Lo que depende del estudio (duración, cupo, precios) se pregunta por WhatsApp. */
+import { getImage, Picture } from 'astro:assets';
+import foto from '../assets/fotos/clase-love.jpg';
+import prof from '../assets/profundidad/clase-love.png';
+import { paquetes, wa } from '../data/estudio';
+const mapa = await getImage({ src: prof, width: 588, format: 'webp', quality: 90 });
+const momentos = [
+  ['te acomodas.', 'La barra y los resortes se ajustan a tu cuerpo.'],
+  ['empujas.', 'El carro se desliza y los resortes resisten.'],
+  ['regresas.', 'Despacio y con control. Aquí es donde más trabajas.'],
+  ['te lo llevas.', 'Postura y fuerza que se notan fuera de clase.'],
+];
+---
+<section class="diapo clase" id="clase" aria-labelledby="t-clase">
+  <div class="lamina">
+    <div class="clase-foto" data-relieve={mapa.src} data-foco="0.5">
+      <Picture src={foto} formats={['avif', 'webp']} widths={[480, 768]} sizes="(max-width: 899px) 100vw, 42vw" alt="Piernas en alto sobre el reformer que forman la V de la palabra LOVE, entre dos espejos de arco encendidos" />
+    </div>
+    <div class="clase-texto">
+      <h2 id="t-clase">la fuerza está en el regreso.</h2>
+      <ol>
+        {momentos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+      <div class="acciones">
+        <a class="boton boton-hondo" href="#reservar">Reservar clase</a>
+        <a class="boton boton-linea" href={wa('Hola, mar. Quiero conocer los precios y paquetes de clases.')} target="_blank" rel="noopener">Preguntar precios</a>
+      </div>
+      {paquetes.length > 0 && (
+        <table class="paquetes">
+          <caption>Paquetes</caption>
+          <thead><tr><th scope="col">Paquete</th><th scope="col">Clases</th><th scope="col">Vigencia</th><th scope="col">Precio</th></tr></thead>
+          <tbody>{paquetes.map((p) => <tr><th scope="row">{p.nombre}</th><td>{p.clases}</td><td>{p.vigencia}</td><td>{p.precio}</td></tr>)}</tbody>
+        </table>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Portada from '../components/Portada.astro';
+import Entrada from '../components/Entrada.astro';
+import Reformer from '../components/Reformer.astro';
+import Clase from '../components/Clase.astro';
+import Voces from '../components/Voces.astro';
+import Regalo from '../components/Regalo.astro';
+import Estudio from '../components/Estudio.astro';
+import Equipo from '../components/Equipo.astro';
+import Reservar from '../components/Reservar.astro';
+import Cierre from '../components/Cierre.astro';
+---
+<Base titulo="Mar Pilates Studio | Pilates reformer en Tepic, Nayarit" descripcion="Estudio de pilates reformer en Tepic, en Calle I 46, colonia 15 de Mayo. Conoce el estudio, regala clases y aparta tu lugar por WhatsApp." conEntrada>
+  <Entrada />
+  <Nav />
+  <main id="contenido">
+    <Portada />
+    <Reformer />
+    <Clase />
+    <Estudio />
+    <Equipo />
+    <Voces />
+    <Regalo />
+    <Reservar />
+  </main>
+  <Cierre />
+  <script>
+    import '../scripts/interfaz.ts';
+    import '../scripts/movimiento.ts';
+  </script>
+</Base>

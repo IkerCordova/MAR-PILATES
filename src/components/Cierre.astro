@@ -1,0 +1,31 @@
+---
+/* Última pantalla: dónde está mar. y cómo llegar. */
+import Logo from './Logo.astro';
+import { estudio, horarios } from '../data/estudio';
+const d = estudio.direccion;
+---
+<footer class="diapo cierre" id="ubicacion">
+  <div class="lamina">
+    <h2><span>nos vemos en</span> <Logo titulo="mar." /></h2>
+    <div class="cierre-llegar">
+      <address class="grande">{d.calle}, colonia {d.colonia}<br />{d.cp} {d.ciudad}, {d.estado}</address>
+      {horarios.length > 0 && <dl class="horario">{horarios.map((h) => <div><dt>{h.dias}</dt><dd>{h.abre} a {h.cierra}</dd></div>)}</dl>}
+      <div class="acciones">
+        <a class="boton boton-luz" href={estudio.maps} target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton boton-linea" href={`tel:${estudio.telefono}`}>Llamar al {estudio.telefonoVisible}</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <a class="mapa-respaldo" href={estudio.maps} target="_blank" rel="noopener">Abrir la ubicación en Google Maps</a>
+      <iframe src={estudio.mapaEmbed} title="Mapa: Mar Pilates Studio en Calle I 46, Tepic" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="cierre-datos">
+      <p>© {new Date().getFullYear()} {estudio.nombre}. Este sitio no guarda tus datos: el mensaje se envía desde tu propio WhatsApp.</p>
+      <ul>
+        <li><a href={`https://wa.me/${estudio.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={estudio.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={estudio.facebook} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

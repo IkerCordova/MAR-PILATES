@@ -1,0 +1,44 @@
+---
+/* El estudio: los arcos de luz puestos alrededor de quien mira. Con scroll, giras y cada arco enseña una parte real. */
+import { Picture } from 'astro:assets';
+import sala from '../assets/fotos/sala-completa.jpg';
+import techo from '../assets/fotos/detalle-techo.jpg';
+import arco from '../assets/fotos/detalle-arco.jpg';
+import bastidor from '../assets/fotos/detalle-bastidor.jpg';
+import clase from '../assets/fotos/clase-cajon.jpg';
+const fotos = [
+  { id: 'sala', src: sala, t: 'la sala.', p: 'Los reformers en fila frente al espejo. Aquí, un día de evento.', pos: '50% 60%', alt: 'Vista completa de la sala: reformers en fila, espejo de pared a pared, arcos encendidos, barra y listones de madera, decorada con globos dorados para un evento' },
+  { id: 'techo', src: techo, t: 'el techo.', p: 'Telas claras que caen en ondas, como oleaje.', pos: '40% 0%', alt: 'Techo cubierto con telas claras en ondas, sobre listones de madera y el espejo donde se reflejan los arcos' },
+  { id: 'arco', src: arco, t: 'los arcos.', p: 'Espejos rodeados de luz cálida, para ver tu postura.', pos: '50% 40%', alt: 'Espejo en forma de arco con luz cálida; se reflejan aros, pelotas y plantas' },
+  { id: 'bastidor', src: bastidor, t: 'los reformers.', p: 'Madera clara, tapicería crema y resortes negros.', pos: '22% 50%', alt: 'Dos reformers de lado: bastidor de madera clara, carro crema y resortes negros' },
+  { id: 'clase', src: clase, t: 'una clase.', p: 'Así se ve la sala cuando está en movimiento.', pos: '50% 70%', alt: 'Alumnas sobre los reformers durante una clase, bajo el techo de telas' },
+];
+---
+<section class="diapo estudio" id="estudio" aria-labelledby="t-estudio" style={`--total:${fotos.length}`}>
+  <div class="lamina">
+    <h2 id="t-estudio">el estudio.</h2>
+    <ul class="ronda">
+      {fotos.map((f, i) => (
+        <li class={`r-${f.id}`} style={`--n:${i}`} data-arco>
+          <button type="button" data-foto={f.id} aria-haspopup="dialog" aria-label={`Ampliar foto: ${f.t.replace('.', '')}`}>
+            <Picture src={f.src} formats={['avif', 'webp']} widths={[360, 560, 860].filter((w) => w <= f.src.width)} sizes="(max-width: 899px) 66vw, 27vw" alt={f.alt} style={`object-position:${f.pos}`} />
+          </button>
+          <div class="ronda-texto"><h3>{f.t}</h3><p>{f.p}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    {fotos.map((f) => (
+      <figure data-ver={f.id} hidden>
+        <Picture src={f.src} formats={['avif', 'webp']} widths={[800, 1400, 2000].filter((w) => w <= f.src.width).concat(f.src.width < 800 ? [f.src.width] : [])} sizes="92vw" alt={f.alt} />
+        <figcaption>{f.p}</figcaption>
+      </figure>
+    ))}
+    <div class="visor-botones">
+      <button type="button" data-ir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <button type="button" data-ir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <button type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+    </div>
+  </dialog>
+</section>

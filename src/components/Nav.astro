@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+const enlaces = [
+  ['#reformer', 'El reformer'],
+  ['#clase', 'La clase'],
+  ['#estudio', 'El estudio'],
+  ['#voces', 'Voces'],
+  ['#regalo', 'Regalos'],
+  ['#ubicacion', 'Ubicación'],
+];
+---
+<header class="nav">
+  <a class="nav-logo" href="#inicio" aria-label="mar. pilates studio, ir al inicio"><Logo /></a>
+  <nav aria-label="Principal">
+    <ul>{enlaces.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}</ul>
+  </nav>
+  <a class="boton boton-hondo nav-cta" href="#reservar">Reservar</a>
+  <button class="nav-abrir" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+</header>
+<dialog id="menu" class="menu" aria-label="Menú">
+  <div class="menu-arriba">
+    <Logo class="menu-logo" />
+    <button class="menu-cerrar" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+  </div>
+  <ul>{enlaces.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}</ul>
+  <a class="boton boton-hondo" href="#reservar">Reservar clase</a>
+</dialog>

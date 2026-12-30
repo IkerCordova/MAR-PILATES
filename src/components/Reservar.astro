@@ -1,0 +1,52 @@
+---
+import { estudio, wa } from '../data/estudio';
+---
+<section class="diapo reservar" id="reservar" aria-labelledby="t-reservar">
+  <div class="lamina">
+  <div class="reservar-texto">
+    <h2 id="t-reservar">aparta tu lugar.</h2>
+    <ol class="pasos">
+      <li><strong>Elige cuándo te gustaría venir.</strong> No es un calendario en vivo: es tu preferencia.</li>
+      <li><strong>Envía el mensaje por WhatsApp.</strong> Ya va escrito, solo dale enviar.</li>
+      <li><strong>Te confirmamos horario y lugar.</strong> Tu clase queda apartada con esa respuesta.</li>
+    </ol>
+    <p class="reservar-tel">¿Prefieres llamar? <a href={`tel:${estudio.telefono}`}>{estudio.telefonoVisible}</a></p>
+  </div>
+  <form id="form-reserva" class="formulario" novalidate>
+    <fieldset class="opciones">
+      <legend>¿Has hecho reformer antes?</legend>
+      <label><input type="radio" name="experiencia" value="Es mi primera vez" checked /><span>Es mi primera vez</span></label>
+      <label><input type="radio" name="experiencia" value="Ya he tomado clases" /><span>Ya he tomado clases</span></label>
+    </fieldset>
+    <fieldset class="opciones dias">
+      <legend>¿Qué día te queda?</legend>
+      <div class="dias-tira" data-dias>
+        <label><input type="radio" name="dia" value="cualquier día" checked /><span>Cualquiera</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="opciones">
+      <legend>¿A qué hora?</legend>
+      <label><input type="radio" name="hora" value="temprano por la mañana" /><span>Temprano</span></label>
+      <label><input type="radio" name="hora" value="a media mañana" /><span>Media mañana</span></label>
+      <label><input type="radio" name="hora" value="por la tarde" /><span>Tarde</span></label>
+      <label><input type="radio" name="hora" value="por la noche" /><span>Noche</span></label>
+      <label><input type="radio" name="hora" value="a cualquier hora" checked /><span>Me adapto</span></label>
+    </fieldset>
+    <div class="campo">
+      <label for="nombre">¿Cómo te llamas?</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="error-nombre" />
+      <p class="error" id="error-nombre" hidden>Escribe tu nombre para que sepamos a quién apartarle.</p>
+    </div>
+    <div class="previa">
+      <p class="previa-titulo" id="previa-titulo">Tu mensaje</p>
+      <output class="burbuja" data-mensaje aria-labelledby="previa-titulo"></output>
+    </div>
+    <button class="boton boton-hondo boton-ancho" type="submit">Enviar por WhatsApp</button>
+    <noscript><a class="boton boton-hondo boton-ancho" href={wa('Hola, mar. Quiero reservar una clase de reformer.')}>Escribir por WhatsApp</a></noscript>
+    <div class="enviado" data-enviado role="status" tabindex="-1" hidden>
+      <p><strong>Se abrió WhatsApp con tu mensaje.</strong> Falta que le des enviar. Tu clase queda apartada cuando te respondamos.</p>
+      <p><a data-reabrir href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a> <button type="button" data-copiar>Copiar mensaje</button></p>
+    </div>
+  </form>
+  </div>
+</section>

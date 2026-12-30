@@ -1,0 +1,28 @@
+---
+/* Un recorrido de cámara sobre una sola fotografía real de 12 MP. */
+import { getImage, Picture } from 'astro:assets';
+import foto from '../assets/fotos/reformer-recorrido.jpg';
+import prof from '../assets/profundidad/reformer-recorrido.png';
+import { partes } from '../data/estudio';
+const mapa = await getImage({ src: prof, width: 1036, format: 'webp', quality: 90 });
+---
+<section class="diapo reformer" id="reformer" aria-labelledby="t-reformer" style={`--paradas:${partes.length}`}>
+  <div class="lamina reformer-escena" data-prof={mapa.src}>
+    <div class="camara" data-ancho={foto.width} data-alto={foto.height}>
+      <Picture src={foto} formats={['webp']} widths={[1200, 1800, 2400, 3024]} sizes="(max-width: 899px) 210vw, 150vw" quality={74} fetchpriority="low" alt="Reformer de madera con tapicería crema, cuerdas negras y cajón, en la sala de mar." />
+      {partes.map((p) => <span class="punto" data-punto={p.id} style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true" />)}
+    </div>
+    <div class="ficha">
+      <h2 id="t-reformer">así es un reformer.</h2>
+      <p class="ficha-intro">Si nunca te has subido a uno, empieza por aquí.</p>
+      <ol>
+        {partes.map((p, i) => (
+          <li data-parte={p.id} data-x={p.x} data-y={p.y} data-z={p.z}>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`parte-${p.id}`}>{p.nombre}</button>
+            <p id={`parte-${p.id}`}>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
